@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FöyAI — Yapay Zeka Destekli Hukuki ve İdari Belge Asistanı</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white min-h-screen flex flex-col justify-between">
+
+    <!-- ÜST MENÜ (NAVBAR) -->
+    <header class="border-b border-slate-800/80 bg-slate-900/50 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- ÖZEL OLUŞTURULMUŞ LOGO -->
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <div class="relative w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 via-indigo-600 to-slate-900 p-[2px] shadow-lg shadow-indigo-500/20">
+                    <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center relative overflow-hidden">
+                        <!-- Arka plan yapay zeka parıltısı -->
+                        <div class="absolute inset-0 bg-indigo-500/10 blur-sm"></div>
+                        <!-- Stilize Edilmiş 'F' ve Belge Simgesi -->
+                        <svg class="w-6 h-6 text-indigo-400 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        <div class="absolute bottom-1 right-1 w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+                    </div>
+                </div>
+                <div>
+                    <span class="text-2xl font-black tracking-wider bg-gradient-to-r from-white via-slate-200 to-indigo-400 bg-clip-text text-transparent">Föy<span class="text-indigo-500">AI</span></span>
+                    <span class="block text-[10px] tracking-widest text-slate-400 uppercase font-medium">Hukuki ve İdari Asistan</span>
+                </div>
+            </div>
+
+            <!-- Menü Linkleri & Kredi Bilgisi -->
+            <div class="hidden md:flex items-center space-x-6 text-sm text-slate-300">
+                <a href="#ozellikler" class="hover:text-white transition">Özellikler</a>
+                <a href="#fiyatlandirma" class="hover:text-white transition">Fiyatlandırma</a>
+                <div class="flex items-center space-x-2 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span class="text-xs text-slate-300">Ücretsiz Hak: <strong id="creditCount" class="text-white">1 Kredi</strong></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ANA İÇERİK -->
+    <main class="flex-grow">
+        <!-- HERO BÖLÜMÜ -->
+        <section class="max-w-5xl mx-auto px-4 pt-12 pb-8 text-center">
+            <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold mb-6">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                <span>Saniyeler İçinde Güncel Mevzuata Uygun Taslaklar</span>
+            </div>
+            <h1 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight mb-6">
+                Avukata Gitmeden Önce <br>
+                <span class="bg-gradient-to-r from-indigo-400 via-indigo-200 to-white bg-clip-text text-transparent">FöyAI ile Taslağını Hazırla</span>
+            </h1>
+            <p class="text-lg text-slate-400 max-w-2xl mx-auto mb-10">
+                Freelance sözleşmelerinden ihtarnameye, kaza tespit beyanlarından kira fesih bildirimlerine kadar ihtiyacınız olan tüm resmi taslaklar yapay zeka gücüyle parmaklarınızın ucunda.
+            </p>
+        </section>
+
+        <!-- BELGE OLUŞTURMA İNTERAKTİF FORMU -->
+        <section class="max-w-4xl mx-auto px-4 pb-20">
+            <div class="bg-slate-900/90 backdrop-blur-xl border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl shadow-indigo-950/20 relative">
+                
+                <div id="formContainer">
+                    <div class="mb-8">
+                        <h2 class="text-xl font-bold text-white mb-2">1. Belge Kategorisini Seçin</h2>
+                        <!-- Kategori Seçim Kartları -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4" id="categoryGrid">
+                            <div onclick="selectCategory('freelance', this)" class="cat-card p-4 rounded-xl border border-indigo-500 bg-indigo-950/30 cursor-pointer transition-all">
+                                <h3 class="font-semibold text-sm text-white">Freelance Sözleşmesi</h3>
+                                <p class="text-[11px] text-slate-400 mt-1">Hizmet, kapsam ve ücret güvencesi.</p>
+                            </div>
+                            <div onclick="selectCategory('ihtarname', this)" class="cat-card p-4 rounded-xl border border-slate-800 bg-slate-900/50 cursor-pointer transition-all hover:border-slate-700">
+                                <h3 class="font-semibold text-sm text-slate-300">Fatura İhtarnamesi</h3>
+                                <p class="text-[11px] text-slate-400 mt-1">Geciken alacaklar için yasal uyarı.</p>
+                            </div>
+                            <div onclick="selectCategory('kaza', this)" class="cat-card p-4 rounded-xl border border-slate-800 bg-slate-900/50 cursor-pointer transition-all hover:border-slate-700">
+                                <h3 class="font-semibold text-sm text-slate-300">Kaza Beyan Taslağı</h3>
+                                <p class="text-[11px] text-slate-400 mt-1">Maddi hasarlı olay özeti formu.</p>
+                            </div>
+                            <div onclick="selectCategory('kira', this)" class="cat-card p-4 rounded-xl border border-slate-800 bg-slate-900/50 cursor-pointer transition-all hover:border-slate-700">
+                                <h3 class="font-semibold text-sm text-slate-300">Kira Fesih Bildirimi</h3>
+                                <p class="text-[11px] text-slate-400 mt-1">Tahliye ve sonlandırma yazısı.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Alanları -->
+                    <form id="docForm" onsubmit="generateDocument(event)" class="space-y-6">
+                        <input type="hidden" id="selectedCatInput" value="freelance">
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label id="labelTaraf1" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Taraf 1 (Hizmet Veren / Alacaklı)</label>
+                                <input type="text" id="taraf1" required placeholder="Örn: Ahmet Yılmaz" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500 transition">
+                            </div>
+                            <div>
+                                <label id="labelTaraf2" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Karşı Taraf (Müşteri / Borçlu)</label>
+                                <input type="text" id="taraf2" required placeholder="Örn: ABC Yazılım Ltd. Şti." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500 transition">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label id="labelTutar" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Tutar veya Şartlar</label>
+                                <input type="text" id="tutar" placeholder="Örn: 35.000 TL + KDV" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500 transition">
+                            </div>
+                            <div>
+                                <label id="labelDetay" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Özel Durum / Kapsam Detayı</label>
+                                <input type="text" id="detay" required placeholder="Örn: Web arayüzü tasarımı ve 3 kez revizyon" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500 transition">
+                            </div>
+                        </div>
+
+                        <button type="submit" id="submitBtn" class="w-full py-4 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl transition shadow-lg shadow-indigo-600/30 flex items-center justify-center space-x-2">
+                            <span>Yapay Zeka ile Belgeyi Oluştur</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Sonuç Alanı (Başlangıçta Gizli) -->
+                <div id="resultContainer" class="hidden space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                        <div>
+                            <span class="text-xs text-emerald-400 font-semibold tracking-wide uppercase bg-emerald-950/40 px-3 py-1 rounded-full border border-emerald-500/20">Başarıyla Üretildi</span>
+                            <h3 id="resultTitle" class="text-lg font-bold text-white mt-2">Freelance / Hizmet Sözleşmesi</h3>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button onclick="copyDocument()" id="copyBtn" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 rounded-lg border border-slate-700 flex items-center space-x-1.5 transition">
+                                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                <span>Metni Kopyala</span>
+                            </button>
+                            <button onclick="resetForm()" class="text-xs text-slate-400 hover:text-white underline">Yeni Belge Oluştur</button>
+                        </div>
+                    </div>
+
+                    <div id="resultBox" class="bg-slate-950 p-6 rounded-2xl border border-slate-800 font-mono text-xs sm:text-sm text-slate-200 whitespace-pre-wrap leading-relaxed max-h-[460px] overflow-y-auto select-text">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button onclick="downloadWord()" class="py-3 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl transition flex items-center justify-center space-x-2 shadow-lg shadow-emerald-600/20">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            <span>Word (.doc) Olarak İndir</span>
+                        </button>
+                        <button onclick="printPdf()" class="py-3 px-4 bg-slate-800 hover:bg-slate-700 text-white font-semibold rounded-xl transition border border-slate-700 flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            <span>PDF Olarak Yazdır / Kaydet</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ÖZELLİKLER BÖLÜMÜ -->
+        <section id="ozellikler" class="max-w-5xl mx-auto px-4 py-16 border-t border-slate-800/80">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-white mb-3">Neden FöyAI?</h2>
+                <p class="text-slate-400">Karmaşık hukuki jargon yerine anlaşılır, pratik ve mevzuata tam uyumlu taslaklar.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-6 bg-slate-900/60 border border-slate-800 rounded-2xl">
+                    <div class="w-10 h-10 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center mb-4 font-bold">1</div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Hızlı ve Hatasız</h3>
+                    <p class="text-sm text-slate-400">Taraf ve şart detaylarını girin, sistem ilgili kanun maddelerine atıfta bulunan şablonu anında türetsin.</p>
+                </div>
+                <div class="p-6 bg-slate-900/60 border border-slate-800 rounded-2xl">
+                    <div class="w-10 h-10 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center mb-4 font-bold">2</div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Çoklu Format Desteği</h3>
+                    <p class="text-sm text-slate-400">Tek tıkla Word (.doc) belgesi olarak indirin veya doğrudan PDF olarak arşivleyin.</p>
+                </div>
+                <div class="p-6 bg-slate-900/60 border border-slate-800 rounded-2xl">
+                    <div class="w-10 h-10 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center mb-4 font-bold">3</div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Zaman ve Maliyet Tasarrufu</h3>
+                    <p class="text-sm text-slate-400">Avukata veya uzmana danışmadan önce elinizde tam teşekküllü bir taslak hazır bulunsun.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FİYATLANDIRMA BÖLÜMÜ -->
+        <section id="fiyatlandirma" class="max-w-5xl mx-auto px-4 py-16 border-t border-slate-800/80">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-white mb-3">Şeffaf Fiyatlandırma</h2>
+                <p class="text-slate-400">Gizli maliyet yok. İhtiyacınız kadar alın veya sınırsız kullanın.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+                <!-- Paket 1 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-indigo-400 tracking-wider uppercase">Kullan-At Paket</span>
+                        <h3 class="text-3xl font-extrabold text-white mt-2 mb-4">249 TL <span class="text-sm font-normal text-slate-400">/ 5 Belge</span></h3>
+                        <p class="text-sm text-slate-400 mb-6">Ayda birkaç kez hukuki taslağa ihtiyaç duyan freelancer ve bireysel kullanıcılar için.</p>
+                        <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                            <li class="flex items-center space-x-2">✓ <span>5 Adet Belge Hakkı</span></li>
+                            <li class="flex items-center space-x-2">✓ <span>Word ve PDF İndirme</span></li>
+                            <li class="flex items-center space-x-2">✓ <span>Güncel Mevzuat Desteği</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="alert('Ödeme sayfasına yönlendiriliyorsunuz (PayTR Entegrasyonu)')" class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-white font-semibold rounded-xl transition border border-slate-700">Paketi Seç</button>
+                </div>
+
+                <!-- Paket 2 -->
+                <div class="bg-gradient-to-b from-indigo-950/60 to-slate-900 border border-indigo-500/50 rounded-3xl p-8 flex flex-col justify-between relative shadow-xl shadow-indigo-950/30">
+                    <div class="absolute -top-3 right-6 bg-indigo-500 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">En Popüler</div>
+                    <div>
+                        <span class="text-xs font-bold text-indigo-300 tracking-wider uppercase">PRO Abonelik</span>
+                        <h3 class="text-3xl font-extrabold text-white mt-2 mb-4">349 TL <span class="text-sm font-normal text-slate-400">/ Ay</span></h3>
+                        <p class="text-sm text-slate-300 mb-6">Sürekli e-ticaret sözleşmesi güncelleyen ve müşteri anlaşması imzalayan profesyoneller için.</p>
+                        <ul class="space-y-3 text-sm text-slate-200 mb-8">
+                            <li class="flex items-center space-x-2">✓ <span>Sınırsız Belge Üretimi</span></li>
+                            <li class="flex items-center space-x-2">✓ <span>Öncelikli AI Motoru Erişimi</span></li>
+                            <li class="flex items-center space-x-2">✓ <span>Özel Format ve Düzenleme</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="alert('Ödeme sayfasına yönlendiriliyorsunuz (Iyzico Entegrasyonu)')" class="w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl transition shadow-lg shadow-indigo-600/30">Hemen Başla</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ALT BİLGİ (FOOTER) -->
+    <footer class="border-t border-slate-900 bg-slate-950 py-8 text-center text-xs text-slate-600">
+        <p>© 2026 FöyAI. Tüm hakları saklıdır. Bu platformda üretilen taslaklar bilgilendirme amaçlıdır.</p>
+    </footer>
+
+    <!-- JAVASCRIPT MANTIĞI -->
+    <script>
+        let currentCat = 'freelance';
+        let generatedRawContent = "";
+        let generatedTitle = "";
+
+        const categoryLabels = {
+            freelance: {
+                t1: "Taraf 1 (Hizmet Veren / Danışman)",
+                t2: "Taraf 2 (İşveren / Müşteri)",
+                tutar: "Anlaşılan Tutar / Ödeme Planı",
+                detay: "İşin Kapsamı ve Teslim Koşulları",
+                p1: "Örn: Ahmet Yılmaz",
+                p2: "Örn: ABC Yazılım Ltd. Şti.",
+                ptutar: "Örn: 45.000 TL + KDV (%50 peşin, %50 teslim)",
+                pdetay: "Örn: Mobil uygulama UI/UX tasarımı ve 2 revizyon hakkı"
+            },
+            ihtarname: {
+                t1: "İhtar Eden (Alacaklı / Hak Sahibi)",
+                t2: "Muhatap (Borçlu / İlgili Kurum)",
+                tutar: "Alacak / Fatura Tutarı",
+                detay: "Fatura Tarih / No ve İhtar Detayı",
+                p1: "Örn: Mehmet Demir Danışmanlık",
+                p2: "Örn: XYZ Mimarlık A.Ş.",
+                ptutar: "Örn: 28.500 TL",
+                pdetay: "Örn: 15.01.2026 tarihli 00412 sayılı fatura bedeli"
+            },
+            kaza: {
+                t1: "Sürücü / Araç Sahibi 1 (Ad Soyad, Plaka)",
+                t2: "Sürücü / Araç Sahibi 2 (Ad Soyad, Plaka)",
+                tutar: "Tahmini Hasar / Kusur Beyanı",
+                detay: "Kaza Saati, Yeri ve Olayın Oluş Şekli",
+                p1: "Örn: Ali Kaya - 34 ABC 123",
+                p2: "Örn: Veli Öz - 06 DEF 456",
+                ptutar: "Örn: Sol ön çamurluk ve far hasarı",
+                pdetay: "Örn: Kavşakta geçiş üstünlüğüne uyulmaması sonucu çarpışma"
+            },
+            kira: {
+                t1: "Bildirimde Bulunan (Kiracı veya Kiraya Veren)",
+                t2: "Muhatap (Karşı Taraf)",
+                tutar: "Kira Bedeli / Depozito İade Durumu",
+                detay: "Fesih Nedeni, Taşınmaz Adresi ve Tahliye Tarihi",
+                p1: "Örn: Caner Korkmaz (Kiracı)",
+                p2: "Örn: Zeynep Arslan (Ev Sahibi)",
+                ptutar: "Örn: 18.000 TL / 2 Kira Bedeli Depozito",
+                pdetay: "Örn: Kadıköy Daire No:4 / 30 gün içinde tahliye bildirimi"
+            }
+        };
+
+        function selectCategory(catId, element) {
+            currentCat = catId;
+            document.getElementById('selectedCatInput').value = catId;
+            
+            // Tüm kartların stillerini sıfırla
+            document.querySelectorAll('.cat-card').forEach(card => {
+                card.className = "cat-card p-4 rounded-xl border border-slate-800 bg-slate-900/50 cursor-pointer transition-all hover:border-slate-700";
+                const h3 = card.querySelector('h3');
+                if (h3) h3.className = "font-semibold text-sm text-slate-300";
+            });
+
+            // Seçilen karta aktif stil ver
+            element.className = "cat-card p-4 rounded-xl border border-indigo-500 bg-indigo-950/30 cursor-pointer transition-all";
+            const selectedH3 = element.querySelector('h3');
+            if (selectedH3) selectedH3.className = "font-semibold text-sm text-white";
+
+            // Form etiketlerini ve placeholder'ları kategoriye göre dinamik uyarla
+            const cfg = categoryLabels[catId];
+            if (cfg) {
+                document.getElementById('labelTaraf1').innerText = cfg.t1;
+                document.getElementById('labelTaraf2').innerText = cfg.t2;
+                document.getElementById('labelTutar').innerText = cfg.tutar;
+                document.getElementById('labelDetay').innerText = cfg.detay;
+
+                document.getElementById('taraf1').placeholder = cfg.p1;
+                document.getElementById('taraf2').placeholder = cfg.p2;
+                document.getElementById('tutar').placeholder = cfg.ptutar;
+                document.getElementById('detay').placeholder = cfg.pdetay;
+            }
+        }
+
+        function generateDocument(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const originalContent = btn.innerHTML;
+            
+            btn.disabled = true;
+            btn.innerHTML = `<svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg><span>Yapay Zeka Mevzuatı İnceliyor...</span>`;
+
+            setTimeout(() => {
+                const taraf1 = document.getElementById('taraf1').value;
+                const taraf2 = document.getElementById('taraf2').value;
+                const tutar = document.getElementById('tutar').value || 'Belirtilmedi';
+                const detay = document.getElementById('detay').value;
+                const today = new Date().toLocaleDateString('tr-TR');
+
+                let title = "";
+                let content = "";
+
+                if (currentCat === 'freelance') {
+                    title = "FREELANCE HİZMET SÖZLEŞMESİ TASLAĞI";
+                    content = `[FÖY-AI RESMİ TASLAK - 2026 GÜNCEL]
+Tarih: ${today}
+
+1. TARAFLAR
+İşbu sözleşme bir tarafta "${taraf1}" (bundan sonra "Hizmet Veren" olarak anılacaktır) ile diğer tarafta "${taraf2}" (bundan sonra "Müşteri" olarak anılacaktır) arasında karşılıklı mutabakat ile akdedilmiştir.
+
+2. İŞİN KAPSAMI VE TANIMI
+Hizmet Veren, Müşteri'nin talebi doğrultusunda şu kapsam ve şartlar dahilinde profesyonel hizmet sunacaktır:
+${detay}
+
+3. ÜCRET VE ÖDEME KOŞULLARI
+Hizmet karşılığı belirlenen bedel: ${tutar} olarak kararlaştırılmıştır. Ödeme, teslim ve onay aşamalarına müteakip gecikmeksizin banka kanalıyla ödenecektir.
+
+4. FİKRİ MÜLKİYET VE GİZLİLİK
+İşbu hizmet kapsamında üretilen tüm çıktıların fikri hakları, kararlaştırılan ödemenin tam olarak ifa edilmesi koşuluyla Müşteri'ye devredilecektir. Taraflar süreçte edindikleri ticari sırları 3. kişilerle paylaşmamayı taahhüt eder.
+
+5. UYUŞMAZLIKLARIN ÇÖZÜMÜ
+Uyuşmazlık halinde Türk Ticaret Kanunu ve Borçlar Kanunu hükümleri saklı olup, yetkili mahkemeler ve icra daireleri yetkilidir.
+
+İşbu taslak FöyAI yapay zeka motoru tarafından otomatik oluşturulmuştur. Resmi kullanım öncesinde hukuk müşavirliğine teyit ettirilmesi önerilir.`;
+                } else if (currentCat === 'ihtarname') {
+                    title = "FATURA ÖDEMEME İHTARNAME TASLAĞI";
+                    content = `[FÖY-AI RESMİ TASLAK - İHTARNAME]
+Düzenleme Tarihi: ${today}
+
+İHTAR EDEN   : ${taraf1}
+MUHATAP      : ${taraf2}
+KONU         : Vadesi geçmiş fatura bedelinin ve gecikme faizinin tahsili ihtarıdır.
+
+AÇIKLAMALAR:
+1. Sayın Muhatap, tarafımızca eksiksiz olarak sunulan hizmete/teslimata istinaden düzenlenen ve toplam tutarı ${tutar} olan fatura bedeli vadesinde ödenmemiştir.
+2. İlgili alacağa konu iş ve fatura ayrıntıları:
+   ${detay}
+3. İşbu ihtarname tebliğinden itibaren en geç 7 (yedi) iş günü içerisinde belirtilen borcun yasal faiziyle birlikte banka hesabımıza ödenmesini;
+Aksi takdirde 6102 sayılı TTK ve 6098 sayılı TBK uyarınca icra takibi başlatılacağını, avukatlık ve mahkeme masraflarının tarafınıza tahmil edileceğini ihtaren bildiririz.
+
+İHTAR EDEN: ${taraf1}`;
+                } else if (currentCat === 'kaza') {
+                    title = "MADDİ HASARLI TRAFİK KAZASI BEYAN TASLAĞI";
+                    content = `[FÖY-AI OLAY ÖZETİ VE BEYAN FORMU]
+Tarih: ${today}
+
+1. TARAFLAR VE SÜRÜCÜ BİLGİLERİ:
+Sürücü / Araç 1 : ${taraf1}
+Sürücü / Araç 2 : ${taraf2}
+
+2. OLAY VE KAZA DETAYLARI:
+Maddi Hasar / Durum  : ${tutar}
+Kaza Oluş Şekli ve Yeri:
+${detay}
+
+3. BEYAN VE TAAHHÜT:
+Yukarıda bilgileri yer alan kazaya ilişkin olay özeti tarafların tutanak öncesi ortak mutabakatı ve beyanları çerçevesinde kaleme alınmıştır. Sigorta ve eksper incelemelerine sunulmak üzere hazırlanmıştır.
+
+İşbu belge FöyAI sistemi tarafından derlenmiştir.`;
+                } else {
+                    title = "KİRA SÖZLEŞMESİ FESİH VE TAHLİYE BİLDİRİMİ";
+                    content = `[FÖY-AI TAHLİYE VE FESİH TASLAĞI]
+Tarih: ${today}
+
+BİLDİRİMDE BULUNAN : ${taraf1}
+MUHATAP            : ${taraf2}
+KONU               : Kira sözleşmesinin feshi, tahliye ve teslim bildirimi.
+
+DETAYLAR VE BEYAN:
+Sayın muhatap, aramızda geçerli bulunan kira aktine istinaden;
+Gerekçe, Taşınmaz ve Tahliye Şartları:
+${detay}
+
+Mali Durum (Kira / Depozito Durumu):
+${tutar}
+
+6098 Sayılı Türk Borçlar Kanunu'nun ilgili fesih ve tahliye hükümleri gereğince kanuni sürelere riayet edilerek taşınmazın eksiksiz ve hasarsız teslim edileceğini, depozito güvence bedelinin mahsubu ve iadesinin teminini bildiririz.
+
+BİLDİRİM SAHİBİ: ${taraf1}`;
+                }
+
+                generatedTitle = title;
+                generatedRawContent = content;
+
+                document.getElementById('resultTitle').innerText = title;
+                document.getElementById('resultBox').innerText = content;
+                
+                document.getElementById('formContainer').classList.add('hidden');
+                document.getElementById('resultContainer').classList.remove('hidden');
+
+                btn.disabled = false;
+                btn.innerHTML = originalContent;
+            }, 1200);
+        }
+
+        function resetForm() {
+            document.getElementById('resultContainer').classList.add('hidden');
+            document.getElementById('formContainer').classList.remove('hidden');
+            document.getElementById('docForm').reset();
+            const copyBtn = document.getElementById('copyBtn');
+            copyBtn.innerHTML = `<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg><span>Metni Kopyala</span>`;
+        }
+
+        function copyDocument() {
+            if (!generatedRawContent) return;
+            navigator.clipboard.writeText(generatedRawContent).then(() => {
+                const copyBtn = document.getElementById('copyBtn');
+                copyBtn.innerHTML = `<svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span class="text-emerald-400">Kopyalandı!</span>`;
+                setTimeout(() => {
+                    copyBtn.innerHTML = `<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg><span>Metni Kopyala</span>`;
+                }, 2000);
+            });
+        }
+
+        function downloadWord() {
+            if (!generatedRawContent) return;
+            // Microsoft Word uyumlu HTML formatı
+            const header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' "+
+                           "xmlns:w='urn:schemas-microsoft-com:office:word' "+
+                           "xmlns='http://www.w3.org/TR/REC-html40'>"+
+                           "<head><meta charset='utf-8'><title>" + generatedTitle + "</title>"+
+                           "<style>body { font-family: 'Calibri', 'Arial', sans-serif; font-size: 11pt; line-height: 1.5; color: #111; }</style></head><body>";
+            const formattedContent = "<h2 style='color:#312e81; border-bottom: 2px solid #6366f1; padding-bottom: 8px;'>" + generatedTitle + "</h2>" +
+                                     "<div style='white-space: pre-wrap;'>" + generatedRawContent.replace(/</g, "&lt;").replace(/>/g, "&gt;") + "</div>";
+            const footer = "</body></html>";
+            const sourceHTML = header + formattedContent + footer;
+
+            const blob = new Blob(['\ufeff', sourceHTML], {
+                type: 'application/msword'
+            });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            const filename = (generatedTitle || "FoyAI_Belge").toLowerCase().replace(/[^a-z0-9]/gi, '_') + '.doc';
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function printPdf() {
+            if (!generatedRawContent) return;
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>${generatedTitle}</title>
+                    <meta charset="utf-8">
+                    <style>
+                        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; padding: 40px; color: #111827; line-height: 1.6; }
+                        h1 { font-size: 18pt; border-bottom: 2px solid #4f46e5; padding-bottom: 8px; color: #312e81; margin-bottom: 24px; }
+                        pre { font-family: inherit; white-space: pre-wrap; word-wrap: break-word; font-size: 11pt; background: #f8fafc; padding: 20px; border: 1px solid #e2e8f0; border-radius: 8px; }
+                        .footer { margin-top: 40px; font-size: 9pt; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 12px; }
+                    </style>
+                </head>
+                <body>
+                    <h1>${generatedTitle}</h1>
+                    <pre>${generatedRawContent}</pre>
+                    <div class="footer">FöyAI Yapay Zeka Hukuki Belge Asistanı tarafından oluşturulmuştur.</div>
+                    <script>
+                        window.onload = function() { window.print(); }
+                    <\/script>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+        }
+    </script>
+</body>
+</html>
